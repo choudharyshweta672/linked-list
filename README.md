@@ -10,6 +10,7 @@ struct node* START=NULL;
  void create();
  void display();
  void insert();
+ void delete();
 int main() {
     int choice;
     do {
@@ -25,6 +26,7 @@ int main() {
                     // insert function can be added here
                     break;
             case 2: printf(" you are in delete mode\n");
+                    delete();
                     // delete function can be added here
                     break;
             case 3: printf("you are in display mode\n");
@@ -103,6 +105,44 @@ void insert()
                 ptr1 = ptr1->next;
             }
             ptr1->next = temp2;
+        }
+    }
+}
+void delete()
+{
+    struct node *ptr2, *preptr;
+    int val;
+    if (START == NULL)
+    {
+        printf("list is empty");
+    }
+    else
+    {
+        printf("enter value to be deleted: ");
+        scanf("%d", &val);
+        ptr2 = START;
+        if (ptr2->data == val)
+        {
+            START = ptr2->next;
+            free(ptr2);
+            return;
+        }
+        else
+        {
+            while (ptr2 != NULL && ptr2->data != val)
+            {
+                preptr = ptr2;
+                ptr2 = ptr2->next;
+            }
+            if (ptr2 == NULL)
+            {
+                printf("value not found in the list");
+            }
+            else
+            {
+                preptr->next = ptr2->next;
+                free(ptr2);
+            }
         }
     }
 }
